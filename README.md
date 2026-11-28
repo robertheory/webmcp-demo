@@ -54,14 +54,16 @@ The talk and the demo are in Brazilian Portuguese, with a PT / EN switch
 
 It's built for a slide clicker: nothing on a slide needs a click. Clickers
 (PageDown/PageUp), arrows and Space move between slides; the operator can
-press **F** for fullscreen, **D** to open the demo and **L** to switch
-language — the same three actions as the icons in the bottom-right corner.
-Every slide lists its sources in a footer, and the last slides index them
-by slide.
+press **P** to download a PDF, **F** for fullscreen, **D** to open the demo
+and **L** to switch language — the same actions as the icons in the
+bottom-right corner. **P** opens the browser print dialog: choose
+“Save as PDF” / “Salvar como PDF”, keep background graphics if the browser
+asks, and you get a 16:9 landscape deck in the current language. Every slide
+lists its sources in a footer, and the last slides index them by slide.
 
 ## References
 
-Every source cited in the presentation, grouped by topic (accessed 13–14
+Every source cited in the presentation, grouped by topic (accessed 27
 Nov 2026). The slides cite them from a single catalog,
 [`js/references.js`](js/references.js), and the deck's last slides list
 them by slide.
@@ -70,6 +72,7 @@ them by slide.
 
 - [WebMCP — Draft Community Group Report](https://webmachinelearning.github.io/webmcp/)
 - [Remove declarative API from spec — webmcp PR #338](https://github.com/webmachinelearning/webmcp/pull/338)
+- [Replace RegisteredTool with Tool interface — webmcp PR #348](https://github.com/webmachinelearning/webmcp/pull/348)
 - [Introduce generic tool calling explainer — webmcp PR #375 (open)](https://github.com/webmachinelearning/webmcp/pull/375)
 - [Declarative API explainer](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md)
 - [WebML CG F2F at TPAC 2026 — minutes (27 Oct 2026)](https://www.w3.org/2026/10/27-webmachinelearning-minutes.html)
@@ -81,6 +84,8 @@ them by slide.
 
 - [WebMCP — Chrome for Developers](https://developer.chrome.com/docs/ai/webmcp)
 - [WebMCP Imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api)
+- [WebMCP updates](https://developer.chrome.com/docs/ai/webmcp/updates)
+- [WebMCP pane in Chrome DevTools](https://developer.chrome.com/docs/devtools/application/webmcp)
 - [WebMCP and MCP](https://developer.chrome.com/docs/ai/webmcp/compare-mcp)
 - [Join the WebMCP origin trial (9 Jun 2026)](https://developer.chrome.com/blog/ai-webmcp-origin-trial)
 - [Chrome at Google I/O 2026 (19 May 2026)](https://developer.chrome.com/blog/chrome-at-io26)
