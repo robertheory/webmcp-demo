@@ -311,7 +311,7 @@
       </div>
 
       <!-- Calling a tool -->
-      <div class="carousel-item" data-refs="spec">
+      <div class="carousel-item" data-refs="spec pr348 chromeUpdates">
         <div class="slide">
           <div class="slide-kicker"><span data-lang="pt">Como funciona</span><span data-lang="en">How it works</span></div>
           <h2><span data-lang="pt">O agente chama a ferramenta</span><span data-lang="en">The agent calls the tool</span></h2>
@@ -327,6 +327,8 @@
               <p class="text-muted mb-0"><code>getTools()</code> → <code>executeTool()</code> → JSON<sup data-cite="spec"></sup></p>
             </div>
           </div>
+          <p class="slide-note mt-4 mb-0 text-center" data-lang="pt"><code>getTools()</code> devolve handles <code>Tool</code> (não um dicionário); <code>executeTool(tool, …)</code> amarra a esse handle — <code>source</code>, não <code>window</code><sup data-cite="pr348"></sup><sup data-cite="chromeUpdates"></sup></p>
+          <p class="slide-note mt-4 mb-0 text-center" data-lang="en"><code>getTools()</code> returns <code>Tool</code> handles (not a dictionary); <code>executeTool(tool, …)</code> binds to that handle — <code>source</code>, not <code>window</code><sup data-cite="pr348"></sup><sup data-cite="chromeUpdates"></sup></p>
         </div>
       </div>
 
@@ -548,7 +550,7 @@
       </div>
 
       <!-- Timeline -->
-      <div class="carousel-item" data-refs="chromeEpp chromeIo26 webkitPosition chromeOtBlog ecosystemTracker blinkExtend pr338 bravePr edgeOt">
+      <div class="carousel-item" data-refs="chromeEpp chromeIo26 webkitPosition chromeOtBlog ecosystemTracker blinkExtend pr338 bravePr edgeOt pr348">
         <div class="slide">
           <div class="slide-kicker"><span data-lang="pt">Como chegamos aqui</span><span data-lang="en">How we got here</span></div>
           <h2><span data-lang="pt">2026 em um slide</span><span data-lang="en">2026 in one slide</span></h2>
@@ -561,13 +563,14 @@
             <li><span class="htimeline-date"><span data-lang="pt">28 set.</span><span data-lang="en">28 Sep</span></span><span class="htimeline-label"><span data-lang="pt">Trial até o Chrome 162</span><span data-lang="en">Trial to Chrome 162</span><sup data-cite="blinkExtend"></sup><sup data-cite="ecosystemTracker"></sup></span></li>
             <li><span class="htimeline-date"><span data-lang="pt">8 out.</span><span data-lang="en">8 Oct</span></span><span class="htimeline-label"><span data-lang="pt">Declarativa sai da spec</span><span data-lang="en">Declarative leaves the spec</span><sup data-cite="pr338"></sup></span></li>
             <li><span class="htimeline-date"><span data-lang="pt">12 nov.</span><span data-lang="en">12 Nov</span></span><span class="htimeline-label"><span data-lang="pt">Brave Nightly liga por padrão</span><span data-lang="en">Brave Nightly on by default</span><sup data-cite="bravePr"></sup></span></li>
+            <li><span class="htimeline-date"><span data-lang="pt">19 nov.</span><span data-lang="en">19 Nov</span></span><span class="htimeline-label"><span data-lang="pt">Interface <code>Tool</code> na spec</span><span data-lang="en"><code>Tool</code> interface in the spec</span><sup data-cite="pr348"></sup></span></li>
             <li class="htimeline-future"><span class="htimeline-date"><span data-lang="pt">30 mar. 2027</span><span data-lang="en">30 Mar 2027</span></span><span class="htimeline-label"><span data-lang="pt">Fim dos origin trials</span><span data-lang="en">Origin trials end</span><sup data-cite="ecosystemTracker"></sup><sup data-cite="edgeOt"></sup></span></li>
           </ol>
         </div>
       </div>
 
       <!-- Where it stands -->
-      <div class="carousel-item" data-refs="chromeOtBlog edgeBlog bravePr firefoxPrototype ecosystemTracker mozillaPosition webkitPosition openaiSiteTools chromeIo26">
+      <div class="carousel-item" data-refs="chromeOtBlog edgeBlog bravePr firefoxPrototype ecosystemTracker mozillaPosition webkitPosition openaiSiteTools chromeIo26 chromeDevtoolsWebmcp">
         <div class="slide">
           <div class="slide-kicker"><span data-lang="pt">Novembro de 2026</span><span data-lang="en">November 2026</span></div>
           <h2><span data-lang="pt">Onde estamos hoje</span><span data-lang="en">Where it stands today</span></h2>
@@ -583,7 +586,8 @@
               </ul>
               <p class="status-positions">
                 <span data-lang="pt">Posições:</span><span data-lang="en">Positions:</span>
-                Mozilla <span data-lang="pt">neutra</span><span data-lang="en">neutral</span><sup data-cite="mozillaPosition"></sup> ·
+                Mozilla <span data-lang="pt">neutra</span><span data-lang="en">neutral</span><sup data-cite="mozillaPosition"></sup>
+                <span class="text-muted" data-lang="pt">(reavaliação em curso)</span><span class="text-muted" data-lang="en">(re-evaluation underway)</span> ·
                 WebKit <span data-lang="pt">contra</span><span data-lang="en">opposed</span><sup data-cite="webkitPosition"></sup>
               </p>
             </div>
@@ -604,7 +608,7 @@
                 <li><span class="tag tag-yellow"><span data-lang="pt">padrão</span><span data-lang="en">default</span></span> agent-browser</li>
                 <li><span class="tag tag-outline"><span data-lang="pt">com flag</span><span data-lang="en">with flag</span></span> Playwright + MCP</li>
                 <li><span class="tag tag-outline"><span data-lang="pt">com flag</span><span data-lang="en">with flag</span></span> Puppeteer</li>
-                <li><span class="tag tag-outline"><span data-lang="pt">com flag</span><span data-lang="en">with flag</span></span> DevTools MCP</li>
+                <li><span class="tag tag-outline"><span data-lang="pt">com flag</span><span data-lang="en">with flag</span></span> DevTools MCP<sup data-cite="chromeDevtoolsWebmcp"></sup></li>
               </ul>
             </div>
           </div>
@@ -632,28 +636,35 @@
               </blockquote>
             </div>
           </div>
-          <p class="callout mt-4 mb-0" data-lang="pt">Até o fórum foi disputado: a Apple ameaçou objeção formal no grupo original<sup data-cite="charterPr829"></sup>. Agora o caminho é um novo Agentic Web WG (charter em rascunho), com o WebMCP como ponto de partida<sup data-cite="agenticWebCharter"></sup><sup data-cite="cgMinutesNov12"></sup>.</p>
-          <p class="callout mt-4 mb-0" data-lang="en">Even the venue was contested: Apple threatened a formal objection in the original group<sup data-cite="charterPr829"></sup>. The path now is a new Agentic Web WG (draft charter), with WebMCP as its starting point<sup data-cite="agenticWebCharter"></sup><sup data-cite="cgMinutesNov12"></sup>.</p>
+          <p class="callout mt-4 mb-0" data-lang="pt">Até o fórum foi disputado: a Apple ameaçou objeção formal no grupo original<sup data-cite="charterPr829"></sup>. Agora o caminho é um novo Agentic Web WG (charter em rascunho), com o WebMCP como ponto de partida<sup data-cite="agenticWebCharter"></sup><sup data-cite="cgMinutesNov12"></sup>. A posição da Mozilla segue neutra, com reavaliação pedida em nov. 2026<sup data-cite="mozillaPosition"></sup>.</p>
+          <p class="callout mt-4 mb-0" data-lang="en">Even the venue was contested: Apple threatened a formal objection in the original group<sup data-cite="charterPr829"></sup>. The path now is a new Agentic Web WG (draft charter), with WebMCP as its starting point<sup data-cite="agenticWebCharter"></sup><sup data-cite="cgMinutesNov12"></sup>. Mozilla's position remains neutral, with a re-evaluation requested in Nov 2026<sup data-cite="mozillaPosition"></sup>.</p>
         </div>
       </div>
 
       <!-- What's next -->
-      <div class="carousel-item" data-refs="blinkExtend tpacMinutes pr375">
+      <div class="carousel-item" data-refs="blinkExtend tpacMinutes pr375 pr348 chromeUpdates chromeImperative">
         <div class="slide">
           <div class="slide-kicker"><span data-lang="pt">O que vem por aí</span><span data-lang="en">What's next</span></div>
           <h2><span data-lang="pt">A API ainda vai <span class="mark">mudar</span></span><span data-lang="en">The API will still <span class="mark">change</span></span></h2>
           <div class="row g-4">
             <div class="col-md-6">
-              <h5 class="status-heading"><span data-lang="pt">Chrome explorando</span><span data-lang="en">Chrome is exploring</span><sup data-cite="blinkExtend"></sup></h5>
+              <h5 class="status-heading"><span data-lang="pt">Já na spec / Chrome 160</span><span data-lang="en">Already in the spec / Chrome 160</span><sup data-cite="chromeUpdates"></sup></h5>
+              <ul class="status-list" data-lang="pt">
+                <li><span data-icon="timer"></span> <code>waitForToolsUntil()</code> — "ferramentas prontas"<sup data-cite="chromeImperative"></sup></li>
+                <li><span data-icon="box"></span> Interface <code>Tool</code> (<code>source</code>, não <code>window</code>)<sup data-cite="pr348"></sup></li>
+              </ul>
+              <ul class="status-list" data-lang="en">
+                <li><span data-icon="timer"></span> <code>waitForToolsUntil()</code> — "tools are ready"<sup data-cite="chromeImperative"></sup></li>
+                <li><span data-icon="box"></span> <code>Tool</code> interface (<code>source</code>, not <code>window</code>)<sup data-cite="pr348"></sup></li>
+              </ul>
+              <h5 class="status-heading mt-3"><span data-lang="pt">Chrome ainda explorando</span><span data-lang="en">Chrome still exploring</span><sup data-cite="blinkExtend"></sup></h5>
               <ul class="status-list" data-lang="pt">
                 <li><span data-icon="link"></span> Ferramentas que atravessam navegações</li>
-                <li><span data-icon="timer"></span> Aviso de "ferramentas prontas"</li>
                 <li><span data-icon="ruler"></span> Limites de tamanho</li>
                 <li><span data-icon="ship"></span> Expectativa (sem data) de Intent to Ship</li>
               </ul>
               <ul class="status-list" data-lang="en">
                 <li><span data-icon="link"></span> Tools that survive navigations</li>
-                <li><span data-icon="timer"></span> A "tools are ready" signal</li>
                 <li><span data-icon="ruler"></span> Size limits</li>
                 <li><span data-icon="ship"></span> Hoping for Intent to Ship (no date)</li>
               </ul>
@@ -662,8 +673,11 @@
               <h5 class="status-heading">
                 <span data-lang="pt">Proposta em aberto</span><span data-lang="en">Open proposal</span><sup data-cite="pr375"></sup>
               </h5>
-              <pre class="code-block small mb-3"><code>window.toolRegistry.registerTool(...);
-window.opener.tools.getTools();</code></pre>
+              <pre class="code-block small mb-2"><code>window.toolManager.registerTool(...);
+iframe.contentWindow.getTools();
+tool.execute(input);</code></pre>
+              <p class="text-muted small mb-2" data-lang="pt">Nomes ainda em fluxo no explainer</p>
+              <p class="text-muted small mb-2" data-lang="en">Names still in flux in the explainer</p>
               <p class="text-muted mb-0" data-lang="pt">Rumo a uma primitiva genérica, não só para IA<sup data-cite="tpacMinutes"></sup></p>
               <p class="text-muted mb-0" data-lang="en">Toward a generic primitive, not just for AI<sup data-cite="tpacMinutes"></sup></p>
             </div>
@@ -672,7 +686,7 @@ window.opener.tools.getTools();</code></pre>
       </div>
 
       <!-- Try it yourself: three paths -->
-      <div class="carousel-item" data-refs="chromeOverview edgeLabs chromeOtBlog spec inspectorExtension openaiSiteTools ecosystemTracker">
+      <div class="carousel-item" data-refs="chromeOverview edgeLabs chromeOtBlog spec inspectorExtension openaiSiteTools ecosystemTracker chromeDevtoolsWebmcp">
         <div class="slide">
           <div class="slide-kicker is-practice"><span data-lang="pt">Teste você mesmo</span><span data-lang="en">Try it yourself</span></div>
           <h2><span data-lang="pt">Três caminhos para começar</span><span data-lang="en">Three ways to start</span></h2>
@@ -683,8 +697,8 @@ window.opener.tools.getTools();</code></pre>
                 <h5><span data-lang="pt">Testar localmente</span><span data-lang="en">Test locally</span></h5>
                 <ol class="path-steps">
                   <li><code>chrome://flags/#enable-webmcp-testing</code><sup data-cite="chromeOverview"></sup></li>
-                  <li><span data-lang="pt">Enabled e reiniciar</span><span data-lang="en">Enabled, then relaunch</span></li>
-                  <li><span data-lang="pt">No Edge: a mesma flag</span><span data-lang="en">On Edge: same flag</span><sup data-cite="edgeLabs"></sup></li>
+                  <li><span data-lang="pt">Enabled e reiniciar (Edge: mesma flag)</span><span data-lang="en">Enabled, then relaunch (Edge: same flag)</span><sup data-cite="edgeLabs"></sup></li>
+                  <li><span data-lang="pt">DevTools → Application → WebMCP</span><span data-lang="en">DevTools → Application → WebMCP</span><sup data-cite="chromeDevtoolsWebmcp"></sup></li>
                 </ol>
               </div>
             </div>
@@ -730,7 +744,7 @@ window.opener.tools.getTools();</code></pre>
       </div>
 
       <!-- Checklist -->
-      <div class="carousel-item" data-refs="chromeOverview openaiSiteTools pr338 chromeBestPractices chromeSecureTools">
+      <div class="carousel-item" data-refs="chromeOverview openaiSiteTools pr338 chromeBestPractices chromeSecureTools chromeImperative">
         <div class="slide">
           <div class="slide-kicker is-practice"><span data-lang="pt">Para levar</span><span data-lang="en">Takeaways</span></div>
           <h2><span data-lang="pt">Adote <span class="mark">amanhã</span></span><span data-lang="en">Adopt it <span class="mark">tomorrow</span></span></h2>
@@ -739,6 +753,7 @@ window.opener.tools.getTools();</code></pre>
             <li>Comece pela imperativa<sup data-cite="pr338"></sup></li>
             <li>Uma função por ferramenta<sup data-cite="chromeBestPractices"></sup></li>
             <li>Descrições curtas<sup data-cite="chromeSecureTools"></sup> e positivas<sup data-cite="chromeBestPractices"></sup></li>
+            <li><code>outputSchema</code> em leituras ricas; omita em mutações<sup data-cite="chromeImperative"></sup></li>
             <li>Anote: leitura, consequencial, não confiável<sup data-cite="chromeSecureTools"></sup></li>
             <li>Valide no código, não só no schema<sup data-cite="chromeBestPractices"></sup></li>
           </ul>
@@ -747,6 +762,7 @@ window.opener.tools.getTools();</code></pre>
             <li>Start imperative<sup data-cite="pr338"></sup></li>
             <li>One function per tool<sup data-cite="chromeBestPractices"></sup></li>
             <li>Short<sup data-cite="chromeSecureTools"></sup>, positive<sup data-cite="chromeBestPractices"></sup> descriptions</li>
+            <li><code>outputSchema</code> on rich reads; omit on mutations<sup data-cite="chromeImperative"></sup></li>
             <li>Annotate: read-only, consequential, untrusted<sup data-cite="chromeSecureTools"></sup></li>
             <li>Validate in code, not only in the schema<sup data-cite="chromeBestPractices"></sup></li>
           </ul>
@@ -795,8 +811,15 @@ window.opener.tools.getTools();</code></pre>
     <span class="wordmark">rober<span class="wordmark-theory">theory</span></span>
   </div>
 
-  <!-- Icon-only controls for the operator: fullscreen (F), demo (D), language (L). -->
+  <!-- Icon-only controls for the operator: PDF (P), fullscreen (F), demo (D), language (L). -->
   <div class="action-bar" role="toolbar">
+    <button type="button" id="pdf-download" class="btn btn-sm btn-outline-secondary"
+      data-title-pt="Baixar PDF (P)" data-title-en="Download PDF (P)">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+      </svg>
+    </button>
     <button type="button" id="fullscreen-toggle" class="btn btn-sm btn-outline-secondary"
       data-title-pt="Tela cheia (F)" data-title-en="Fullscreen (F)">
       <svg class="icon-enter" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">

@@ -117,7 +117,8 @@ Pick one, then follow the script below.
 
 - **Chrome + Model Context Tool Inspector.** Enable the flag, install the
   [extension](https://chromewebstore.google.com/detail/webmcp-model-context-tool/gbpdfapgefenggkahomfgkhfehlcenpd)
-  and give it a Gemini API key. Chrome's
+  and give it a Gemini API key. You can also inspect and manually run tools
+  from **DevTools → Application → WebMCP** (no extension needed). Chrome's
   [WebMCP page](https://developer.chrome.com/docs/ai/webmcp) also links an
   example agent extension that can run on-device through the Prompt API
   (`chrome://flags/#prompt-api-tool-use`), with no API key needed.
@@ -131,7 +132,9 @@ Pick one, then follow the script below.
 - **Coding agents (Cursor, Claude Code).** Playwright MCP and Chrome
   DevTools MCP can list and call page tools once Chrome is launched with
   WebMCP enabled (e.g. `--enable-features=WebMCP`), per the
-  [ecosystem tracker](https://webmcp.com/ecosystem-tracker).
+  [ecosystem tracker](https://webmcp.com/ecosystem-tracker). For DevTools MCP,
+  pass `--categoryExperimentalWebmcp` so `list_webmcp_tools` /
+  `execute_webmcp_tool` are available.
 
 Suggested script, about 5 minutes:
 
@@ -167,7 +170,9 @@ list is in the [root README](../README.md#references). The ones this demo
 leans on directly:
 
 - [WebMCP spec (Draft CG Report)](https://webmachinelearning.github.io/webmcp/) — `registerTool`, `getTools`, `executeTool`, annotations, `toolactivated` / `toolcancel` / `toolchange`.
-- [Chrome: WebMCP Imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api) — `AbortSignal` unregistration (Chrome 153), cancellation, `executeTool()` returning `null` on navigation.
+- [Chrome: WebMCP Imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api) — `AbortSignal` unregistration (Chrome 153), cancellation, `executeTool()` returning `null` on navigation, `waitForToolsUntil()` (Chrome 160).
+- [Chrome: WebMCP updates](https://developer.chrome.com/docs/ai/webmcp/updates) — `Tool` interface / `source`, `outputSchema` (Chrome 159–160).
+- [Chrome DevTools: WebMCP pane](https://developer.chrome.com/docs/devtools/application/webmcp) — inspect and run tools from Application.
 - [Chrome: WebMCP overview](https://developer.chrome.com/docs/ai/webmcp) — testing flag and agent extensions.
 - [Chrome: Build secure WebMCP tools](https://developer.chrome.com/docs/ai/webmcp/secure-tools) — when to use each annotation.
 - [Chrome: Agent security considerations](https://developer.chrome.com/docs/agents/security) — spotlighting untrusted output, confirming actions.
